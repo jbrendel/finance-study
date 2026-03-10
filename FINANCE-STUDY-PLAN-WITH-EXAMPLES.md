@@ -230,7 +230,7 @@ people act like it is."
 *He pulls up a spreadsheet:*
 
 ```
-CloudShift Solutions - Q3 2025 Income Statement
+CloudShift Solutions - Q3 2025 Income Statement (P&L)
 
 Revenue                                      $12.5M
   Subscription Revenue                       $11.8M
@@ -374,7 +374,11 @@ capacity models. Don't worry if you want more detail - **Hour 3: Financial
 Forecasting** includes a complete step-by-step guide with formulas, worked
 examples, and a full template. For now, just understand the concept: capacity
 models convert "I think we can handle it" into "Our math shows we can/can't
-handle it."
+handle it." One nuance worth noting: not all revenue growth requires more
+engineering feature work — a new marketing campaign or reseller partnership
+can drive significant revenue on your existing product. In that case, the
+engineering requirement is mostly infrastructure scaling (CapEx), not feature
+capacity. Hour 3 covers this distinction in more detail.
 
 ---
 
@@ -703,7 +707,7 @@ Operating Activities
       Decrease in Accounts Receivable        $0.30M
       Increase in Deferred Revenue           $1.20M
       Increase in Accounts Payable           $0.10M
-Net Cash from Operating Activities          $0.40M
+Net Cash from Operating Activities           $0.40M
 
 Investing Activities
   Purchase of Equipment                     ($0.15M)
@@ -720,14 +724,86 @@ Beginning Cash Balance                      $18.40M
 Ending Cash Balance                         $18.50M
 ```
 
-**Michael:** "See this? We LOST $1.35M on the P&L, but our cash only went up
-$100K. Magic, right?"
+**📘 Note for Readers:** You may wonder why the working capital lines are
+written as "Decrease in Accounts Receivable" and "Increase in Deferred
+Revenue" rather than just showing a signed number. The reason is that the
+sign conventions here are counterintuitive: an asset *decreasing* is
+positive for cash (customers paid you), while a liability *increasing* is
+also positive for cash (customers prepaid, or vendors haven't been paid
+yet). Writing "Decrease in..." or "Increase in..." makes both facts
+explicit — what happened to the underlying account balance, and why the
+cash effect has the sign it does. Real financial statements often drop
+these labels and just show signed numbers, trusting the reader to know
+the rules. This document uses the longer form to make the logic visible.
+
+---
+
+**Michael:** "See this? We LOST $1.35M on the P&L, but our cash actually went
+UP $100K. That's the magic — cash and profit are not the same thing."
 
 **You:** "That seems... contradictory?"
 
 **Michael:** "That's because the P&L and cash flow measure different things.
 P&L says: 'Did you make money based on accounting rules?' Cash flow says: 'Did
 money actually move in your bank account?'"
+
+**You:** "Okay, but can you walk me through the specific line items? Why is
+'Decrease in Accounts Receivable' a positive number? Isn't a decrease bad?"
+
+**Michael:** *He grabs a napkin and a pen.* "The Operating Activities section
+uses what accountants call the 'indirect method.' It starts from net income,
+then adds adjustments to show what actually moved through the bank account.
+Each adjustment bridges the gap between accounting profit and real cash."
+
+"**Depreciation: +$0.15M.** We expensed $150K of depreciation this quarter.
+You won't find a standalone 'Depreciation' line on our summary P&L — it's
+embedded inside other cost lines. The $0.15M is spread across things like
+'Tools & Infrastructure' in R&D and 'Facilities & IT' in G&A. Companies
+rarely break it out on the summary P&L; you find the aggregate number here,
+in the cash flow statement. Either way, it reduced net income. But did we
+write a cheque for $150K this quarter? No. The equipment was bought years
+ago; the cash is long gone. Depreciation is a non-cash charge, so we add
+it back here."
+
+"**Decrease in Accounts Receivable: +$0.30M.** AR went DOWN by $300K. That
+means customers who owed us money from last quarter actually paid us this
+quarter. Cash arrived in our bank now, even though we already booked it as
+revenue back then. AR decreasing means cash is arriving."
+
+"**Increase in Deferred Revenue: +$1.20M.** We collected $1.2M in cash from
+customers who prepaid annual subscriptions. That money is in our bank right
+now. But we can't recognise it as revenue yet — we haven't delivered the
+service. It sits as a liability: 'we owe these customers twelve months of
+software.' Cash in, revenue deferred."
+
+"**Increase in Accounts Payable: +$0.10M.** AP went UP by $100K. We received
+goods and services from vendors — servers, licences — but haven't paid the
+invoices yet. That cash is still in our account. AP increasing means we're
+holding onto cash by paying vendors later."
+
+**You:** "So all four adjustments explain why cash moved differently from
+what the P&L recorded."
+
+**Michael:** *(nodding)* "Exactly. Taken together they add up to +$1.75M in
+adjustments — turning a $1.35M net loss into +$0.40M of operating cash flow.
+That's the reconciliation."
+
+**You:** "What about 'Capitalized Software Development' in Investing
+Activities?"
+
+**Michael:** "When your engineers build internal tools or platform
+infrastructure intended to last multiple years, accounting rules allow you to
+treat that labour cost as a long-term asset rather than an immediate expense.
+It gets capitalised — sits on the balance sheet and is depreciated over time,
+instead of hitting the P&L as salary cost this quarter. The $100K here is that
+portion of your team's work."
+
+**You:** "So engineering work can be CapEx, not just OpEx?"
+
+**Michael:** "Under the right conditions, yes. Not regular feature development
+— that's OpEx. But durable internal infrastructure with multi-year value can
+qualify. Your CFO and auditors will have strong views on exactly where that
+line sits."
 
 *Lisa walks into the kitchen, grabs her cold brew from the fridge.*
 
@@ -774,6 +850,23 @@ why your team is 40 engineers instead of 35."
 3. **SaaS Advantage**: Deferred revenue (+$1.20M) gives cash before earning
    revenue
 4. **Free Cash Flow**: Operating cash flow - CapEx = $0.40M - $0.25M = $0.15M
+
+**Operating Activities — Line-by-Line Decoder:**
+- **Net Loss (-$1.35M)**: The P&L result — our starting point
+- **+ Depreciation (+$0.15M)**: Non-cash charge embedded in P&L cost lines
+  (e.g. Tools & Infrastructure, Facilities & IT); no cheque was written
+  this quarter, so we add it back
+- **+ Decrease in AR (+$0.30M)**: Customers paid old invoices — cash arrived
+  that was already counted as revenue in a prior period
+- **+ Increase in Deferred Revenue (+$1.20M)**: Customers prepaid for
+  subscriptions — cash collected before it is earned as revenue
+- **+ Increase in AP (+$0.10M)**: Vendors not yet paid — goods and services
+  were received but cash was kept a little longer
+- **= Net Cash from Operations (+$0.40M)**: What actually flowed from running
+  the business
+
+*Note: This presentation (starting from net income and adjusting) is called
+the "indirect method" — the standard format for most companies.*
 
 **Key Formula:**
 **Free Cash Flow = Operating Cash Flow - Capital Expenditures**
@@ -2099,6 +2192,10 @@ For each scenario:
 - ❌ No downside scenario (always plan for "what if revenue misses?")
 - ❌ Forgetting management capacity (can't scale engineers without scaling
   managers)
+- ❌ Treating all revenue growth as feature-constrained — channel-driven
+  growth (new resellers, marketing initiatives, price increases) runs on
+  your existing product; it needs infrastructure CapEx, not more story
+  points
 
 **Better Approach:**
 - ✅ Model productivity gains (platform, tools, process improvements)
@@ -2106,6 +2203,10 @@ For each scenario:
 - ✅ Plan hiring in phases (Q1: 15, Q2: 20, not all upfront)
 - ✅ Show both upside and downside scenarios
 - ✅ Include management scaling (1 manager per 8-10 ICs)
+- ✅ Ask what's driving each revenue target: feature-driven growth IS
+  engineering-constrained; channel-driven, pricing, or marketing-led
+  growth mostly requires infrastructure CapEx rather than feature
+  development capacity
 
 **Alex's Growth in This Section:**
 - **Before**: "I think we can handle it"
